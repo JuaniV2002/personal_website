@@ -1,10 +1,11 @@
 /* juani.me — desktop: an iOS 6 iPad Settings split view.
  * The big-screen sibling of the phone page; materials and row recipes are
- * carried over from styles.css. Only desktop browsers reach this file
- * (see the redirect in <head>), so it is exempt from the WebKit 536 floor.
+ * carried over from styles.css, then scaled for a desk: rows, icons and type
+ * are about 1.5x the phone's. Only desktop browsers reach this file (see the
+ * redirect in <head>), so it is exempt from the WebKit 536 floor.
  *
  * Order: tokens -> base -> status bar -> nav bar -> profile -> groups/rows ->
- * icons -> split view (>= 760px) -> selection.
+ * icons -> split view (>= 760px) -> selection -> large screens.
  * Below 760px, or without :has(), the page is one readable column with every
  * section visible and the sidebar links working as in-page anchors.
  */
@@ -12,14 +13,17 @@
 /* ============== tokens ============== */
 
 :root {
-  --pinstripe: #b2bccc;
-  --slate: #4c566e;            /* headers and footnotes on pinstripe */
-  --value: #8e8e93;
+  --pinstripe: #d0d5de;        /* iPad's paler ground; the phone keeps the darker one */
+  --slate: #39425a;            /* headers, subtitle and footnotes on pinstripe */
+  --value: #385487;            /* iOS 6 detail-text blue, for right-hand values */
+  --detail: #555a66;           /* second line of a stacked row */
   --hairline: #c8c7cc;
   --bar: linear-gradient(#8aa1bd 0%, #4d6b8e 50%, #3a5778 50%, #264263 100%);
-  --selected: linear-gradient(#5b9fea, #1d65cf);
-  --emboss: 0 1px 0 rgba(255, 255, 255, 0.7);
+  --selected: linear-gradient(#2f72d2, #1a56b8);   /* top stop still carries white text at AA */
+  --emboss: 0 1px 0 rgba(255, 255, 255, 0.75);
   --gutter: 10px;              /* side margin of a group; wider in the detail pane */
+  --row: 50px;                 /* row height; taller in the detail pane */
+  --icon: 32px;                /* squircle edge; larger in the detail pane */
 }
 
 /* ============== base ============== */
@@ -28,17 +32,21 @@ html, body { margin: 0; padding: 0; }
 
 body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 17px;
+  font-size: 18px;
   color: #000;
-  /* Dark linen, same weave as the phone page's desktop wallpaper */
-  background-color: #4a4a4a;
+  /* Dark linen, as behind iOS 6's Notification Center. The tile is woven by
+     a script (see the commit that added it) and wraps without a seam. A glow
+     behind the app and a vignette at the edges lift the panel off the cloth. */
+  background-color: #343538;
   background-image:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px);
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.12), transparent 65%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.4) 100%),
+    url(assets/images/linen-dark.png);
+  background-attachment: fixed, fixed, scroll;
   -webkit-text-size-adjust: 100%;
 }
 
-a { color: #2a4a76; text-decoration: none; }
+a { color: #234a80; text-decoration: none; }
 h1, h2, h3, p { margin: 0; padding: 0; font-weight: normal; }
 [hidden] { display: none !important; }
 
@@ -48,12 +56,18 @@ h1, h2, h3, p { margin: 0; padding: 0; font-weight: normal; }
   background: #000;
 }
 
+/* vertical pinstripes, as on a grouped table view */
 .master, .detail {
   background-color: var(--pinstripe);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><path d='M0 4 L4 0' stroke='%23000' stroke-opacity='0.05' stroke-width='1'/></svg>");
+  background-image: repeating-linear-gradient(90deg, transparent 0 5px, rgba(255, 255, 255, 0.2) 5px 7px);
 }
 
-.pane-scroll { padding-bottom: 28px; }
+.detail {
+  --row: 68px;
+  --icon: 44px;
+}
+
+.pane-scroll { padding-bottom: 32px; }
 
 a:focus-visible {
   outline: 3px solid rgba(59, 153, 252, 0.85);   /* Lion focus ring */
@@ -111,6 +125,7 @@ a:focus-visible {
   border-radius: 0 1px 1px 0;
 }
 
+
 /* ============== navigation bar ============== */
 
 .nav-bar {
@@ -118,23 +133,23 @@ a:focus-visible {
   top: 0;
   z-index: 2;
   flex: none;
-  height: 44px;
+  height: 48px;
   background: var(--bar);
   border-bottom: 1px solid #16263e;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     inset 0 -1px 0 rgba(0, 0, 0, 0.15),
-    0 1px 3px rgba(0, 0, 0, 0.25);
+    0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .nav-title {
-  line-height: 44px;
+  line-height: 48px;
   text-align: center;
   color: #fff;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: bold;
   letter-spacing: -0.01em;
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
 }
 
 /* ============== profile header ============== */
@@ -142,40 +157,42 @@ a:focus-visible {
 .profile {
   display: flex;
   align-items: center;
-  padding: 20px 14px 18px 20px;
+  padding: 24px 14px 22px 20px;
 }
 
 .app-icon {
   position: relative;
   flex: none;
-  width: 64px;
-  height: 64px;
-  margin-right: 14px;
-  border-radius: 14px;
+  width: 76px;
+  height: 76px;
+  margin-right: 16px;
+  border-radius: 17px;
   overflow: hidden;
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.25),
-    0 2px 3px rgba(0, 0, 0, 0.3);
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    0 1px 0 1px rgba(255, 255, 255, 0.6);
 }
 /* glossy reflection over the top half */
 .app-icon::after {
   content: "";
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 50%;
-  border-radius: 14px 14px 50% 50% / 14px 14px 100% 100%;
-  background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.05));
+  inset: 0;
+  background: radial-gradient(130% 68% at 50% -14%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1) 99%, transparent 100%);
 }
-.app-icon-photo { display: block; width: 64px; height: 64px; }
+.app-icon-photo { display: block; width: 100%; height: 100%; }
 
 .profile-name {
-  font-size: 19px;
+  font-size: 22px;
   font-weight: bold;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   text-shadow: var(--emboss);
 }
 .profile-subtitle {
-  margin-top: 2px;
-  font-size: 12px;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.3;
   color: var(--slate);
   text-shadow: var(--emboss);
 }
@@ -183,8 +200,8 @@ a:focus-visible {
 /* ============== grouped table view ============== */
 
 .group-label {
-  margin: 22px 0 8px calc(var(--gutter) + 10px);
-  font-size: 17px;
+  margin: 26px 0 10px calc(var(--gutter) + 12px);
+  font-size: 18px;
   font-weight: bold;
   color: var(--slate);
   text-shadow: var(--emboss);
@@ -194,94 +211,102 @@ a:focus-visible {
   display: block;
   margin: 0 var(--gutter);
   background: #fff;
-  border: 1px solid #a9b0bc;
-  border-radius: 10px;
+  border: 1px solid #9ea6b3;
+  border-radius: 11px;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 0 rgba(255, 255, 255, 0.55);
+    0 1px 0 rgba(255, 255, 255, 0.7);
   overflow: hidden;
 }
-.group + .group { margin-top: 20px; }
-.pane-scroll > .group:first-child { margin-top: 20px; }
+.group + .group { margin-top: 22px; }
+.pane-scroll > .group:first-child { margin-top: 24px; }
 
 .row {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
+  min-height: var(--row);
+  padding: 0 16px;
   border-bottom: 1px solid var(--hairline);
-  background: linear-gradient(#fff, #f5f5f7);
+  background: linear-gradient(#fff, #f3f4f6);
   color: #000;
 }
 .row:last-child { border-bottom: 0; }
 
-.row-label { flex: 1; font-size: 17px; }
-.row-value { font-size: 15px; color: var(--value); white-space: nowrap; }
-.row-value-green { color: #2f7d32; font-weight: bold; }
-.row-value-mono  { font-family: "Courier New", Courier, monospace; }
+.row-label { flex: 1; font-size: 18px; font-weight: bold; }
+.row-value { font-size: 17px; color: var(--value); white-space: nowrap; }
+.row-value-green { color: #1f6d2a; font-weight: bold; }
+.row-value-mono  { font-family: Menlo, Monaco, "Courier New", monospace; font-size: 0.93em; }   /* Courier is too thin to read at this size */
 
 /* bio block */
-.row-tall { display: block; padding: 14px 20px; }
+.row-tall { display: block; min-height: 0; padding: 18px 20px 20px; }
 .row-bio {
-  font-size: 15px;
-  line-height: 1.45;
-  color: #1a1a1a;
-  text-wrap: balance;
+  max-width: 76ch;             /* a measure, not the full width of a desktop pane */
+  font-size: 17px;
+  line-height: 1.5;
+  color: #1c1c1e;
+  text-wrap: pretty;
 }
 
 /* stacked rows: name over detail */
-.row-stacked { flex: 1; padding: 8px 0; }
+.row-stacked { flex: 1; padding: 12px 0 13px; }
 .row-name {
   display: block;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: bold;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 .row-detail {
   display: block;
-  margin-top: 2px;
-  font-size: 11px;
-  line-height: 1.2;
-  color: var(--value);
+  max-width: 68ch;
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--detail);
+  text-wrap: pretty;
 }
 
 .row-badge {
   display: inline-block;
-  margin-right: 4px;
-  padding: 1px 5px 2px;
-  background: linear-gradient(#ff6f4f, #d83a1c);
-  border-radius: 3px;
+  margin-right: 5px;
+  padding: 2px 6px;
+  background: linear-gradient(#d23f24, #b82d12);
+  border-radius: 4px;
   color: #fff;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: bold;
-  letter-spacing: 0.06em;
-  vertical-align: 1px;
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  vertical-align: 2px;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 0 rgba(0, 0, 0, 0.12);
 }
 
 .chevron {
   flex: none;
-  width: 9px;
-  height: 9px;
-  margin-left: 8px;
-  border-right: 2px solid #c7c7cc;
-  border-top: 2px solid #c7c7cc;
+  width: 10px;
+  height: 10px;
+  margin: 0 4px 0 12px;
+  border-right: 3px solid #9498a1;
+  border-top: 3px solid #9498a1;
   transform: rotate(45deg);
 }
+
+/* a pointer can hover, which a finger could not */
+.row-link:hover, .master nav .row:hover { background: linear-gradient(#f6f9fe, #e6edf9); }
 
 /* pressed state, as on the phone */
 .row-link:active { background: var(--selected); }
 .row-link:active :is(.row-label, .row-value, .row-name, .row-detail) { color: #fff; }
 .row-link:active .chevron { border-color: #fff; }
-.row-link:active .row-badge { background: #fff; color: #1d65cf; text-shadow: none; }
+.row-link:active .row-badge { background: #fff; color: #1a56b8; text-shadow: none; }
 
 /* store or site links under a row with more than one destination */
-.row-links { margin-top: 4px; font-size: 13px; }
+.row-links { margin-top: 5px; }
+.row-links a { font-weight: bold; }
 
 .group-footnote {
-  margin: 8px calc(var(--gutter) + 10px) 0;
-  font-size: 12px;
+  margin: 10px calc(var(--gutter) + 12px) 0;
+  font-size: 14px;
   color: var(--slate);
   text-shadow: var(--emboss);
 }
@@ -290,8 +315,8 @@ a:focus-visible {
 .footer {
   margin: 22px 0 0;
   text-align: center;
-  font-size: 11px;
-  color: #6d6d72;
+  font-size: 13px;
+  color: var(--slate);
   text-shadow: var(--emboss);
 }
 
@@ -300,50 +325,51 @@ a:focus-visible {
 .row-icon {
   position: relative;
   flex: none;
-  width: 29px;
-  height: 29px;
-  margin-right: 10px;
-  border-radius: 6px;
+  width: var(--icon);
+  height: var(--icon);
+  margin-right: 14px;
+  border-radius: calc(var(--icon) * 0.225);
   overflow: hidden;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.15),
-    0 1px 0 rgba(255, 255, 255, 0.5);
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.6);
 }
+/* iOS 6 gloss: a lit arc over the top half, plus the dark keyline round the edge */
 .row-icon::after {
   content: "";
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 50%;
-  border-radius: 6px 6px 50% 50% / 6px 6px 100% 100%;
-  background: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.03));
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(130% 68% at 50% -14%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1) 99%, transparent 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
   pointer-events: none;
 }
 
 /* white glyph cut out of a mask */
 .row-icon-glyph {
   position: absolute;
-  top: 5px; left: 5px;
-  width: 19px;
-  height: 19px;
+  inset: 17%;
   background: #fff;
-  -webkit-mask: center / 19px 19px no-repeat;
-  mask: center / 19px 19px no-repeat;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
 }
 
-/* brand favicon (PNG) instead of a glyph */
-.row-icon-img { display: block; width: 29px; height: 29px; background: #fff; }
+/* brand or app tile (PNG or SVG) instead of a glyph */
+.row-icon-img { display: block; width: 100%; height: 100%; background: #fff; }
 
 /* letter glyph for icons without a logo */
 .row-icon-text {
+  display: grid;
+  place-items: center;
   background: none;
   -webkit-mask: none;
   mask: none;
   color: #fff;
-  font-size: 15px;
+  font-size: calc(var(--icon) * 0.55);
   font-weight: bold;
-  line-height: 19px;
-  text-align: center;
+  line-height: 1;
   text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
 }
 
@@ -355,9 +381,6 @@ a:focus-visible {
 .row-icon-docker   { background: linear-gradient(#4cb5ed, #0f5fa5); }
 .row-icon-supabase { background: linear-gradient(#5fd49a, #0f8a4f); }
 .row-icon-shell    { background: linear-gradient(#5f5f5f, #202020); }
-.row-icon-mail     { background: linear-gradient(#5db5ff, #1063c6); }
-.row-icon-github   { background: linear-gradient(#5a5a5a, #1a1a1a); }
-.row-icon-linkedin { background: linear-gradient(#3a8dd6, #0a4d80); }
 .row-icon-download { background: linear-gradient(#7dd35f, #2a8e2a); }
 .row-icon-c        { background: linear-gradient(#7f6db5, #3c2d7d); }
 .row-icon-php      { background: linear-gradient(#9c8fc9, #4a3f8e); }
@@ -375,9 +398,6 @@ a:focus-visible {
 .row-icon-docker   .row-icon-glyph { -webkit-mask-image: url(assets/icons/docker.svg);        mask-image: url(assets/icons/docker.svg); }
 .row-icon-supabase .row-icon-glyph { -webkit-mask-image: url(assets/icons/supabase.svg);      mask-image: url(assets/icons/supabase.svg); }
 .row-icon-shell    .row-icon-glyph { -webkit-mask-image: url(assets/icons/gnubash.svg);       mask-image: url(assets/icons/gnubash.svg); }
-.row-icon-mail     .row-icon-glyph { -webkit-mask-image: url(assets/icons/mail.svg);          mask-image: url(assets/icons/mail.svg); }
-.row-icon-github   .row-icon-glyph { -webkit-mask-image: url(assets/icons/github.svg);        mask-image: url(assets/icons/github.svg); }
-.row-icon-linkedin .row-icon-glyph { -webkit-mask-image: url(assets/icons/linkedin.svg);      mask-image: url(assets/icons/linkedin.svg); }
 .row-icon-download .row-icon-glyph { -webkit-mask-image: url(assets/icons/download.svg);      mask-image: url(assets/icons/download.svg); }
 .row-icon-php      .row-icon-glyph { -webkit-mask-image: url(assets/icons/php.svg);           mask-image: url(assets/icons/php.svg); }
 
@@ -411,21 +431,23 @@ a:focus-visible {
     overflow: hidden;
   }
 
-  /* A fixed-size app centred on the linen: at most 1136x800, otherwise the
-     window minus a 24px margin. The panes scroll, the page never does. */
+  /* A fixed-size app centred on the linen: at most 1280x860, otherwise the
+     window less a margin that always leaves the cloth showing. The panes
+     scroll, the page never does. */
   .app {
     display: grid;
-    grid-template: 20px minmax(0, 1fr) / 320px minmax(0, 1fr);
-    width: min(1136px, 100vw - 48px);
-    height: min(800px, 100vh - 48px);
+    grid-template: 20px minmax(0, 1fr) / 340px minmax(0, 1fr);
+    width: min(1280px, 100vw - 2 * max(56px, 5vw));
+    height: min(860px, 100vh - 2 * max(36px, 5vh));
     max-width: none;
     margin: 0;
-    border-radius: 3px;
+    border-radius: 4px;
     overflow: clip;
     box-shadow:
       0 0 0 1px #000,
-      0 1px 0 1px rgba(255, 255, 255, 0.12),
-      0 18px 50px rgba(0, 0, 0, 0.55);
+      0 1px 0 1px rgba(255, 255, 255, 0.14),
+      0 3px 8px rgba(0, 0, 0, 0.5),
+      0 26px 70px rgba(0, 0, 0, 0.7);
   }
 
   .status-bar { grid-column: 1 / -1; }
@@ -482,7 +504,28 @@ a:focus-visible {
     .app:has(#contact:target)    .master [href="#contact"] {
       background: var(--selected);
       color: #fff;
-      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
     }
   }
+}
+
+/* ============== large screens ============== */
+
+/* On a big monitor the app grows and its type grows with it, so the panes
+   stay filled instead of leaving a small list adrift in a tall one. */
+@media (min-width: 1680px) and (min-height: 980px) {
+
+  .app {
+    grid-template-columns: 372px minmax(0, 1fr);
+    width: min(1440px, 100vw - 2 * max(56px, 5vw));
+    height: min(940px, 100vh - 2 * max(36px, 5vh));
+  }
+
+  .master { --row: 54px; --icon: 34px; }
+  .detail { --row: 76px; --icon: 48px; --gutter: 60px; }
+
+  .row-label, .row-name { font-size: 19px; }
+  .row-value, .row-bio  { font-size: 18px; }
+  .row-detail           { font-size: 16px; }
+  .group-footnote       { font-size: 15px; }
 }
