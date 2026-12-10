@@ -468,6 +468,15 @@ a.row { color: #000; }
   -webkit-mask-repeat: no-repeat;
 }
 
+/* brand favicon (PNG) instead of a glyph */
+.row-icon-img {
+  display: block;
+  width: 29px;
+  height: 29px;
+  border-radius: 6px;
+  background: #fff;
+}
+
 /* text-glyph fallback for icons that aren't a tech logo */
 .row-icon-text {
   background: transparent;
@@ -511,6 +520,9 @@ a.row { color: #000; }
 .row-icon-linkedin   .row-icon-glyph { -webkit-mask-image: url(assets/icons/linkedin.svg); }
 .row-icon-download   .row-icon-glyph { -webkit-mask-image: url(assets/icons/download.svg); }
 .row-icon-php        .row-icon-glyph { -webkit-mask-image: url(assets/icons/php.svg); }
+
+/* store or site links under a row with more than one destination */
+.row-links { margin-top: 4px; font-size: 13px; }
 
 /* ============== group footnote ============== */
 

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <script>if (screen.width < 1024) { location.replace('index.html' + location.search + location.hash); }</script>
 
-    <title>Juani Villanueva | CS Student & Full-Stack Developer</title>
+    <title>Juani Villanueva | App & Front-End Developer</title>
 
     <meta name="author" content="Juani Villanueva" />
     <meta
@@ -42,7 +42,7 @@
     <!-- Social Open Graph -->
     <meta
       property="og:title"
-      content="Juani Villanueva | CS Student & Full-Stack Developer"
+      content="Juani Villanueva | App & Front-End Developer"
     />
     <meta
       property="og:description"
@@ -73,7 +73,12 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Juani Villanueva",
-        "jobTitle": "Software Engineer, Full-Stack Developer",
+        "jobTitle": "App & Front-End Developer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "AGS Youth Soccer",
+          "url": "https://agsyouthsoccer.com"
+        },
         "url": "https://juani.me/",
         "sameAs": [
           "https://github.com/JuaniV2002",
@@ -100,7 +105,7 @@
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Juani Villanueva | CS Student & Full-Stack Developer",
+        "name": "Juani Villanueva | App & Front-End Developer",
         "url": "https://juani.me/",
         "about": {
           "@type": "Thing",
@@ -371,7 +376,7 @@
             </span>
             <div class="profile-text">
               <h1 class="profile-name">Juani Villanueva</h1>
-              <p class="profile-subtitle">CS Student &middot; Full-Stack Developer</p>
+              <p class="profile-subtitle">App &amp; Front-End Developer &middot; System Analyst &middot; CS student</p>
             </div>
           </header>
 
@@ -379,6 +384,10 @@
             <a class="row" href="#about">
               <span class="row-icon row-icon-about"><span class="row-icon-glyph"></span></span>
               <span class="row-label">About</span>
+            </a>
+            <a class="row" href="#work">
+              <span class="row-icon row-icon-work"><span class="row-icon-glyph"></span></span>
+              <span class="row-label">Work</span>
             </a>
             <a class="row" href="#projects">
               <span class="row-icon row-icon-projects"><span class="row-icon-glyph"></span></span>
@@ -452,11 +461,102 @@
           </div>
         </section>
 
+        <section class="pane" id="work" aria-labelledby="work-title">
+          <div class="nav-bar"><h2 class="nav-title" id="work-title">Work</h2></div>
+          <div class="pane-scroll">
+            <div class="group">
+              <div class="row">
+                <span class="row-stacked">
+                  <span class="row-name">App &amp; Front-End Developer</span>
+                  <span class="row-detail">AGS Youth Soccer &middot; 2026&ndash;present &middot; Remote (US &amp; Canada)</span>
+                </span>
+              </div>
+              <div class="row row-tall">
+                <p class="row-bio">
+                  I build the apps and the public sites for a group of youth and adult sports brands in the US and Canada. They all run on one platform: RecRivals.
+                </p>
+              </div>
+              <div class="row">
+                <span class="row-icon"><img class="row-icon-img" src="assets/images/work/recrivals.png" alt="" width="29" height="29"></span>
+                <span class="row-stacked">
+                  <span class="row-name">RecRivals &mdash; iOS &amp; Android</span>
+                  <span class="row-detail">Native apps for leagues and pickup games. Swift on iOS, Kotlin on Android. Offline mode, live scores on the Lock Screen, Apple Pay checkout.</span>
+                  <span class="row-detail row-links"><a href="https://apps.apple.com/us/app/recrivals-leagues-pickup/id6749238076" target="_blank" rel="noopener">iOS</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.app.recrivals" target="_blank" rel="noopener">Android</a></span>
+                </span>
+              </div>
+              <a class="row row-link" href="https://agsyouthsoccer.com" target="_blank" rel="noopener">
+                <span class="row-icon"><img class="row-icon-img" src="assets/images/work/ags.png" alt="" width="29" height="29"></span>
+                <span class="row-stacked">
+                  <span class="row-name">AGS Youth Soccer</span>
+                  <span class="row-detail">Rebuilt on Astro + React and moved onto the RecRivals API: accounts, camps, Stripe checkout.</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <a class="row row-link" href="https://hoopstars.com" target="_blank" rel="noopener">
+                <span class="row-icon"><img class="row-icon-img" src="assets/images/work/hoopstars.png" alt="" width="29" height="29"></span>
+                <span class="row-stacked">
+                  <span class="row-name">HoopStars</span>
+                  <span class="row-detail">Youth basketball. Waivers, location filter, and a subscription panel to pause, change or cancel.</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <div class="row">
+                <span class="row-icon"><img class="row-icon-img" src="assets/images/work/sportstars.png" alt="" width="29" height="29"></span>
+                <span class="row-stacked">
+                  <span class="row-name">SportStars</span>
+                  <span class="row-detail">Soccer and camps in Ontario and Florida. The new Astro site beat the old PHP one in an A/B test.</span>
+                  <span class="row-detail row-links"><a href="https://www.sportstars.ca" target="_blank" rel="noopener">sportstars.ca</a> &middot; <a href="https://sportstars.com" target="_blank" rel="noopener">sportstars.com</a></span>
+                </span>
+              </div>
+              <a class="row row-link" href="https://torontoyouthsoccer.ca" target="_blank" rel="noopener">
+                <span class="row-icon"><img class="row-icon-img" src="assets/images/work/tys.png" alt="" width="29" height="29"></span>
+                <span class="row-stacked">
+                  <span class="row-name">Toronto Youth Soccer</span>
+                  <span class="row-detail">Launched Nov 2026. Static Astro site, registration and Apple Pay / Google Pay checkout.</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <div class="row">
+                <span class="row-icon"><img class="row-icon-img" src="assets/images/work/msl.png" alt="" width="29" height="29"></span>
+                <span class="row-stacked">
+                  <span class="row-name">Mississauga &amp; Toronto Soccer Leagues</span>
+                  <span class="row-detail">Adult leagues. Astro checkout embedded in the league sites, with returning-player prefill.</span>
+                  <span class="row-detail row-links"><a href="https://www.mississaugasoccer.ca" target="_blank" rel="noopener">mississaugasoccer.ca</a> &middot; <a href="https://torontosoccer.ca" target="_blank" rel="noopener">torontosoccer.ca</a></span>
+                </span>
+              </div>
+              <a class="row row-link" href="https://volleyballmississauga.com" target="_blank" rel="noopener">
+                <span class="row-icon"><img class="row-icon-img" src="assets/images/work/volleyball.png" alt="" width="29" height="29"></span>
+                <span class="row-stacked">
+                  <span class="row-name">Volleyball Mississauga</span>
+                  <span class="row-detail">Team sign-up, standings, captain tools and a storefront cart, on the shared league database.</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <a class="row row-link" href="https://www.fieldrecreation.com" target="_blank" rel="noopener">
+                <span class="row-icon"><img class="row-icon-img" src="assets/images/work/fieldrecreation.png" alt="" width="29" height="29"></span>
+                <span class="row-stacked">
+                  <span class="row-name">Field Recreation</span>
+                  <span class="row-detail">Sports facility builds and rentals. React prerendered to static HTML, News section.</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section class="pane" id="projects" aria-labelledby="projects-title">
           <div class="nav-bar"><h2 class="nav-title" id="projects-title">Projects</h2></div>
           <div class="pane-scroll">
             <h3 class="group-label">Featured Projects</h3>
             <div class="group">
+              <div class="row">
+                <span class="row-icon"><img class="row-icon-img" src="assets/images/work/hornero.png" alt="" width="29" height="29"></span>
+                <span class="row-stacked">
+                  <span class="row-name"><span class="row-badge">NEW</span> Hornero &mdash; our kitchen assistant</span>
+                  <span class="row-detail">Built for my wife and me. Tell it a dish and it plans the cook for our actual oven: program, rack and temperature straight from the manual. Plus the recipe, a shared timer that pings both phones, and a notebook of what we've cooked.</span>
+                  <span class="row-detail">iPhone web app on Cloudflare Workers. Claude writes the plan; a validator makes sure it never picks a setting our oven doesn't have.</span>
+                </span>
+              </div>
               <a class="row row-link" href="https://github.com/JuaniV2002/onseguros">
                 <span class="row-icon row-icon-html"><span class="row-icon-glyph"></span></span>
                 <span class="row-stacked">

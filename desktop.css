@@ -276,6 +276,9 @@ a:focus-visible {
 .row-link:active .chevron { border-color: #fff; }
 .row-link:active .row-badge { background: #fff; color: #1d65cf; text-shadow: none; }
 
+/* store or site links under a row with more than one destination */
+.row-links { margin-top: 4px; font-size: 13px; }
+
 .group-footnote {
   margin: 8px calc(var(--gutter) + 10px) 0;
   font-size: 12px;
@@ -328,6 +331,9 @@ a:focus-visible {
   mask: center / 19px 19px no-repeat;
 }
 
+/* brand favicon (PNG) instead of a glyph */
+.row-icon-img { display: block; width: 29px; height: 29px; background: #fff; }
+
 /* letter glyph for icons without a logo */
 .row-icon-text {
   background: none;
@@ -357,6 +363,7 @@ a:focus-visible {
 .row-icon-php      { background: linear-gradient(#9c8fc9, #4a3f8e); }
 /* sidebar sections */
 .row-icon-about    { background: linear-gradient(#d2ad7f, #8f6234); }
+.row-icon-work     { background: linear-gradient(#6fa8d6, #2b5f8e); }
 .row-icon-projects { background: linear-gradient(#8f7fc4, #43338a); }
 .row-icon-skills   { background: linear-gradient(#a3a7ae, #595d66); }
 
@@ -377,6 +384,10 @@ a:focus-visible {
 /* Sidebar glyphs have no file in assets/icons, so they are drawn inline. */
 .row-icon-about .row-icon-glyph {
   --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='7.5' r='4.5'/><path d='M3 22c0-5.6 4-8 9-8s9 2.4 9 8z'/></svg>");
+  -webkit-mask-image: var(--glyph); mask-image: var(--glyph);
+}
+.row-icon-work .row-icon-glyph {
+  --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 3.5h6a2 2 0 0 1 2 2V7h3.5A1.5 1.5 0 0 1 22 8.5V12H2V8.5A1.5 1.5 0 0 1 3.5 7H7V5.5a2 2 0 0 1 2-2zm0 2V7h6V5.5z'/><path d='M2 13.5h8.5V15h3v-1.5H22v5A1.5 1.5 0 0 1 20.5 20h-17A1.5 1.5 0 0 1 2 18.5z'/></svg>");
   -webkit-mask-image: var(--glyph); mask-image: var(--glyph);
 }
 .row-icon-projects .row-icon-glyph {
@@ -465,6 +476,7 @@ a:focus-visible {
 
     .app:not(:has(.pane:target)) .master [href="#about"],
     .app:has(#about:target)      .master [href="#about"],
+    .app:has(#work:target)       .master [href="#work"],
     .app:has(#projects:target)   .master [href="#projects"],
     .app:has(#skills:target)     .master [href="#skills"],
     .app:has(#contact:target)    .master [href="#contact"] {
