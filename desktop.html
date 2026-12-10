@@ -129,18 +129,24 @@
           {
             "@type": "ListItem",
             "position": 2,
+            "name": "Work",
+            "item": "https://juani.me/#work"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
             "name": "Projects",
             "item": "https://juani.me/#projects"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 4,
             "name": "Skills",
             "item": "https://juani.me/#skills"
           },
           {
             "@type": "ListItem",
-            "position": 4,
+            "position": 5,
             "name": "Contact",
             "item": "https://juani.me/#contact"
           }
@@ -346,6 +352,9 @@
     </script>
   </head>
   <body>
+    <!-- Shown on keyboard focus. A button, not a link: the hash picks the pane, so it must not change (desktop.js) -->
+    <button type="button" class="skip-link" id="skip-link" hidden>Skip to content</button>
+
     <div class="app">
 
       <!-- iOS 6 status bar, spanning both panes like on iPad -->
@@ -416,7 +425,7 @@
       </div>
 
       <!-- Detail pane: one section at a time (see desktop.css, "selection") -->
-      <main class="detail">
+      <main class="detail" id="main" tabindex="-1">
 
         <section class="pane" id="about" aria-labelledby="about-title">
           <div class="nav-bar"><h2 class="nav-title" id="about-title">About</h2></div>
