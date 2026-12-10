@@ -491,13 +491,15 @@ a.row { color: #000; }
 }
 
 /* color schemes per skill — iOS 6 settings-style colored squircles */
+.row-icon-swift      { background: -webkit-gradient(linear, left top, left bottom, from(#f9734f), to(#d63a1e)); background: -webkit-linear-gradient(top, #f9734f, #d63a1e); }
+.row-icon-kotlin     { background: -webkit-gradient(linear, left top, left bottom, from(#9b7bff), to(#5b34d6)); background: -webkit-linear-gradient(top, #9b7bff, #5b34d6); }
+.row-icon-astro      { background: -webkit-gradient(linear, left top, left bottom, from(#ef6bd0), to(#a0259c)); background: -webkit-linear-gradient(top, #ef6bd0, #a0259c); }
+.row-icon-abtest     { background: -webkit-gradient(linear, left top, left bottom, from(#7f95b0), to(#3f5573)); background: -webkit-linear-gradient(top, #7f95b0, #3f5573); }
 .row-icon-python     { background: -webkit-gradient(linear, left top, left bottom, from(#3f74b8), to(#1d4a8a)); background: -webkit-linear-gradient(top, #3f74b8, #1d4a8a); }
 .row-icon-react      { background: -webkit-gradient(linear, left top, left bottom, from(#1f2935), to(#0d141f)); background: -webkit-linear-gradient(top, #1f2935, #0d141f); }
-.row-icon-flutter    { background: -webkit-gradient(linear, left top, left bottom, from(#54bfff), to(#1a78c4)); background: -webkit-linear-gradient(top, #54bfff, #1a78c4); }
 .row-icon-actions    { background: -webkit-gradient(linear, left top, left bottom, from(#444), to(#111));        background: -webkit-linear-gradient(top, #444, #111); }
 .row-icon-html       { background: -webkit-gradient(linear, left top, left bottom, from(#ff7a45), to(#c43a08)); background: -webkit-linear-gradient(top, #ff7a45, #c43a08); }
-.row-icon-docker     { background: -webkit-gradient(linear, left top, left bottom, from(#4cb5ed), to(#0f5fa5)); background: -webkit-linear-gradient(top, #4cb5ed, #0f5fa5); }
-.row-icon-supabase   { background: -webkit-gradient(linear, left top, left bottom, from(#5fd49a), to(#0f8a4f)); background: -webkit-linear-gradient(top, #5fd49a, #0f8a4f); }
+.row-icon-supabase  { background: -webkit-gradient(linear, left top, left bottom, from(#5fd49a), to(#0f8a4f)); background: -webkit-linear-gradient(top, #5fd49a, #0f8a4f); }
 .row-icon-shell      { background: -webkit-gradient(linear, left top, left bottom, from(#5f5f5f), to(#202020)); background: -webkit-linear-gradient(top, #5f5f5f, #202020); }
 .row-icon-mail       { background: -webkit-gradient(linear, left top, left bottom, from(#5db5ff), to(#1063c6)); background: -webkit-linear-gradient(top, #5db5ff, #1063c6); }
 .row-icon-github     { background: -webkit-gradient(linear, left top, left bottom, from(#5a5a5a), to(#1a1a1a)); background: -webkit-linear-gradient(top, #5a5a5a, #1a1a1a); }
@@ -507,12 +509,14 @@ a.row { color: #000; }
 .row-icon-php        { background: -webkit-gradient(linear, left top, left bottom, from(#9c8fc9), to(#4a3f8e)); background: -webkit-linear-gradient(top, #9c8fc9, #4a3f8e); }
 
 /* glyph mask images — pointed at existing SVG icons */
+.row-icon-swift      .row-icon-glyph { -webkit-mask-image: url(assets/icons/swift.svg); }
+.row-icon-kotlin     .row-icon-glyph { -webkit-mask-image: url(assets/icons/kotlin.svg); }
+.row-icon-astro      .row-icon-glyph { -webkit-mask-image: url(assets/icons/astro.svg); }
+.row-icon-abtest     .row-icon-glyph { -webkit-mask-image: url(assets/icons/abtesting.svg); }
 .row-icon-python     .row-icon-glyph { -webkit-mask-image: url(assets/icons/python.svg); }
-.row-icon-react      .row-icon-glyph { -webkit-mask-image: url(assets/icons/reactnative.svg); background: #61dafb; }
-.row-icon-flutter    .row-icon-glyph { -webkit-mask-image: url(assets/icons/flutter.svg); }
+.row-icon-react      .row-icon-glyph { -webkit-mask-image: url(assets/icons/react.svg); background: #61dafb; }
 .row-icon-actions    .row-icon-glyph { -webkit-mask-image: url(assets/icons/githubactions.svg); }
 .row-icon-html       .row-icon-glyph { -webkit-mask-image: url(assets/icons/html5.svg); }
-.row-icon-docker     .row-icon-glyph { -webkit-mask-image: url(assets/icons/docker.svg); }
 .row-icon-supabase   .row-icon-glyph { -webkit-mask-image: url(assets/icons/supabase.svg); }
 .row-icon-shell      .row-icon-glyph { -webkit-mask-image: url(assets/icons/gnubash.svg); }
 .row-icon-mail       .row-icon-glyph { -webkit-mask-image: url(assets/icons/mail.svg); }
