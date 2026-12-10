@@ -1,70 +1,49 @@
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* juani.me — desktop split view.
+ * Pane selection is pure CSS (:target + :has() in desktop.css) and works
+ * without this file. This keeps three things in step: the status-bar clock,
+ * aria-current plus the tab title, and the build hash.
+ */
 
-document.querySelectorAll('.hero .cta').forEach(btn => {
-  btn.addEventListener('click', e => {
-    e.preventDefault();
-    const options = prefersReducedMotion ? {} : { behavior: 'smooth' };
-    document.querySelector('#projects').scrollIntoView(options);
-  });
-});
+(function () {
+  var baseTitle = document.title;
 
-const downloadBtn = document.querySelector('.cta-header');
-if (downloadBtn) {
-  downloadBtn.addEventListener('click', e => {
-    e.preventDefault();
-    if (prefersReducedMotion) {
-      window.location.href = downloadBtn.href;
-      return;
+  // Status-bar clock, re-armed at the top of every minute.
+  var timeEl = document.getElementById('status-time');
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var d = new Date();
+    timeEl.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    setTimeout(tick, 60000 - d.getSeconds() * 1000 - d.getMilliseconds());
+  }
+  tick();
+
+  // Tell assistive tech and the history menu which section is open.
+  var links = document.querySelectorAll('.master a[href^="#"]');
+  function sync() {
+    // From location.hash, not :target: after the redirect from index.html the
+    // script can run before the browser has marked the target.
+    var target = document.getElementById(location.hash.slice(1));
+    var pane = target && target.classList.contains('pane') ? target : document.getElementById('about');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].hash === '#' + pane.id) links[i].setAttribute('aria-current', 'page');
+      else links[i].removeAttribute('aria-current');
     }
-    const shouldDownload = confirm('Do you want to download my CV?');
-    if (shouldDownload) {
-      window.location.href = downloadBtn.href;
-    }
-  });
-}
+    document.title = pane === target
+      ? pane.querySelector('.nav-title').textContent + ' | Juani Villanueva'
+      : baseTitle;
+  }
+  window.addEventListener('hashchange', sync);
+  sync();
 
-/* ================================
-   Dynamic Header
-   ================================ */
-
-const header = document.querySelector('.header');
-const isMobile = () => window.innerWidth <= 600;
-
-if (header && !prefersReducedMotion) {
-  // Scroll shrink behavior (disabled on mobile)
-  let ticking = false;
-  const scrollThreshold = 50;
-
-  const updateHeader = () => {
-    // Don't shrink on mobile screens
-    if (isMobile()) {
-      header.classList.remove('shrunk');
-      ticking = false;
-      return;
-    }
-    
-    const currentScrollY = window.scrollY;
-    
-    if (currentScrollY > scrollThreshold) {
-      header.classList.add('shrunk');
-    } else {
-      header.classList.remove('shrunk');
-    }
-    
-    ticking = false;
-  };
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(updateHeader);
-      ticking = true;
-    }
-  }, { passive: true });
-
-  // Also check on resize
-  window.addEventListener('resize', () => {
-    if (isMobile()) {
-      header.classList.remove('shrunk');
-    }
-  }, { passive: true });
-}
+  // bake-build.sh stamps the build hash into index.html only, so read it from
+  // there instead of keeping a second copy that would go stale.
+  fetch('index.html')
+    .then(function (res) { return res.ok ? res.text() : ''; })
+    .then(function (html) {
+      var m = /id="build-hash">([0-9a-f]{6})</.exec(html);
+      if (!m) return;
+      document.getElementById('build-hash').textContent = m[1];
+      document.getElementById('build-row').hidden = false;
+    })
+    .catch(function () {});
+})();

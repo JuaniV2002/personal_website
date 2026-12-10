@@ -63,25 +63,7 @@
       content="Software Engineer Portfolio – Juani Villanueva"
     />
 
-    <!-- Fonts: Preconnect, Preload, Stylesheet -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Styles: Preload + Stylesheet -->
-    <link rel="preload" as="style" href="desktop.css" />
-    <link
-      rel="stylesheet"
-      href="desktop.css"
-      media="print"
-      onload="this.media = 'all'"
-    />
-    <noscript>
-      <link rel="stylesheet" href="desktop.css" />
-    </noscript>
     <link rel="stylesheet" href="desktop.css" />
-
-    <!-- JS: Preload + Script -->
-    <link rel="preload" as="script" href="desktop.js" />
     <script src="desktop.js" defer></script>
 
     <!-- Structured Data (JSON-LD) -->
@@ -358,393 +340,260 @@
       }
     </script>
   </head>
-
   <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    <header class="header">
-      <div class="logo">
-        <span class="logo-full">Juani Villanueva</span>
-        <span class="logo-short">Juani</span>
+    <div class="app">
+
+      <!-- iOS 6 status bar, spanning both panes like on iPad -->
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-left">
+          <span class="status-carrier">Juani</span>
+          <svg class="wifi-icon" viewBox="0 0 16 12" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 11.2 L6.5 9.4 A2 2 0 0 1 9.5 9.4 Z" fill="#fff"/>
+            <path d="M3.6 6.3 A6 6 0 0 1 12.4 6.3 L10.6 8 A3.5 3.5 0 0 0 5.4 8 Z" fill="#fff"/>
+            <path d="M0.6 3.3 A11 11 0 0 1 15.4 3.3 L13.6 5 A8.4 8.4 0 0 0 2.4 5 Z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="status-time" id="status-time">09:41</span>
+        <span class="status-right">
+          <span class="status-pct">77%</span>
+          <span class="status-bat"><span class="status-bat-cap"></span></span>
+        </span>
       </div>
-      <nav class="nav" aria-label="Main navigation">
-        <a
-          href="https://github.com/JuaniV2002"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub profile"
-          class="icon-btn"
-        >
-          <img
-            src="assets/icons/github.svg"
-            alt="GitHub logo - Open profile"
-            class="icon-lg"
-          />
-        </a>
-        <a
-          href="https://linkedin.com/in/juanivillanueva"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn profile"
-          class="icon-btn"
-        >
-          <img
-            src="assets/icons/linkedin.svg"
-            alt="LinkedIn logo - Connect professionally"
-            class="icon-lg"
-          />
-        </a>
-        <a
-          href="assets/images/CV_JuanIgnacioVillanueva.pdf"
-          download
-          class="cta-header"
-          aria-label="Download CV (PDF)"
-        >
-          <img
-            src="assets/icons/download.svg"
-            alt="Download icon - Resume document"
-            class="icon-download"
-          />
-          <span>Download CV</span>
-        </a>
-      </nav>
-    </header>
-    <main id="main-content">
-      <section class="hero" aria-labelledby="hero-heading">
-        <div class="hero-card">
-          <a
-            href="https://recrivals.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hero-badge"
-            >Status: RecRivals</a
-          >
-          <h1 id="hero-heading">
-            I Build Things<br /><span class="gradient-text"
-              >That Actually Work</span
-            >
-            </h1>
-            <p>
-            I'm <span class="primary">Juani Villanueva</span>, a system analyst and CS student. I build with AI, machine learning, and full-stack web. Fast, reliable apps that actually work.
-            </p>
-          <div class="hero-actions">
-            <a
-              href="#projects"
-              class="cta"
-              aria-label="Skip to projects section"
-            >
-              Explore projects
+
+      <!-- Master pane: who + section list -->
+      <div class="master">
+        <div class="nav-bar"><p class="nav-title">Portfolio</p></div>
+        <div class="pane-scroll">
+
+          <header class="profile">
+            <span class="app-icon">
+              <img class="app-icon-photo" src="assets/profile.jpeg" alt="Juani Villanueva" width="64" height="64">
+            </span>
+            <div class="profile-text">
+              <h1 class="profile-name">Juani Villanueva</h1>
+              <p class="profile-subtitle">CS Student &middot; Full-Stack Developer</p>
+            </div>
+          </header>
+
+          <nav class="group" aria-label="Sections">
+            <a class="row" href="#about">
+              <span class="row-icon row-icon-about"><span class="row-icon-glyph"></span></span>
+              <span class="row-label">About</span>
             </a>
-            <a
-              href="#contact"
-              class="cta-secondary"
-              aria-label="Go to contact section"
-            >
-              Get in touch
+            <a class="row" href="#projects">
+              <span class="row-icon row-icon-projects"><span class="row-icon-glyph"></span></span>
+              <span class="row-label">Projects</span>
+            </a>
+            <a class="row" href="#skills">
+              <span class="row-icon row-icon-skills"><span class="row-icon-glyph"></span></span>
+              <span class="row-label">Skills</span>
+            </a>
+            <a class="row" href="#contact">
+              <span class="row-icon row-icon-mail"><span class="row-icon-glyph"></span></span>
+              <span class="row-label">Contact</span>
+            </a>
+          </nav>
+
+          <div class="group">
+            <a class="row row-link" href="assets/images/CV_JuanIgnacioVillanueva.pdf">
+              <span class="row-icon row-icon-download"><span class="row-icon-glyph"></span></span>
+              <span class="row-label">Download CV</span>
+              <span class="row-value">PDF</span>
             </a>
           </div>
+
+          <p class="footer">2026 Juani Villanueva</p>
         </div>
-      </section>
-      <section
-        id="projects"
-        class="projects-section"
-        aria-labelledby="projects-heading"
-      >
-        <h2 id="projects-heading">Featured GitHub Projects</h2>
-        <div class="bento-grid">
-          <div class="project-card">
-            <span class="project-badge">New!</span>
-            <h3>OnSeguros</h3>
-            <p>
-              Responsive insurance agency website built with HTML, CSS, and JavaScript. Features AI-powered quote assistant, admin dashboard for content management (blog, FAQ, subscribers, quote requests, and claims), Supabase Edge Functions, automated GitHub Actions CI/CD, and SEO-optimized pages with WCAG accessibility compliance.
-            </p>
-            <div class="card-spacer"></div>
-            <div class="tags">
-              <span translate="no">JS</span>
-              <span translate="no">Supabase</span>
-              <span translate="no">GitHub Actions</span>
-            </div>
-            <a
-              href="https://github.com/JuaniV2002/onseguros"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="github-btn"
-              aria-label="View OnSeguros on GitHub"
-            >
-              <img
-                src="assets/icons/github.svg"
-                alt="GitHub"
-                class="icon-github"
-              />
-              <span>View on GitHub</span>
-            </a>
-          </div>
-          <div class="project-card">
-            <span class="project-badge">New!</span>
-            <h3>Claims Extractor</h3>
-            <p>
-              An LLM-powered tool that extracts structured data from informal
-              car accident descriptions. Built with Llama 3.2 and Ollama, it
-              transforms messy text into validated insurance claim JSON with 98%
-              accuracy on key fields.
-            </p>
-            <div class="card-spacer"></div>
-            <div class="tags">
-              <span>Python</span><span>Llama 3.2</span
-              ><span translate="no">Ollama</span>
-            </div>
-            <a
-              href="https://github.com/JuaniV2002/claims-extractor"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="github-btn"
-              aria-label="View Claims Extractor on GitHub"
-            >
-              <img
-                src="assets/icons/github.svg"
-                alt="GitHub"
-                class="icon-github"
-              />
-              <span>View on GitHub</span>
-            </a>
-          </div>
-          <div class="project-card">
-            <h3>C-TDS Compiler</h3>
-            <p>
-              A complete compiler for a C-like language, built from scratch.
-              Features lexical analysis (Flex), parsing (Bison), semantic
-              analysis, three-address code generation, x86-64 assembly output,
-              and optimizations like constant propagation.
-            </p>
-            <div class="card-spacer"></div>
-            <div class="tags">
-              <span>C</span><span translate="no">Flex</span
-              ><span translate="no">Bison</span><span>x86-64</span>
-            </div>
-            <a
-              href="https://github.com/JuaniV2002/compiler"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="github-btn"
-              aria-label="View C-TDS Compiler on GitHub"
-            >
-              <img
-                src="assets/icons/github.svg"
-                alt="GitHub"
-                class="icon-github"
-              />
-              <span>View on GitHub</span>
-            </a>
-          </div>
-          <div class="project-card">
-            <h3>Ecosistema FCE PWA</h3>
-            <p>
-              A Progressive Web App for the Economics Faculty at UNRC,
-              integrating Moodle content into a mobile-friendly interface.
-              Deployed in production and used by students and staff for
-              accessing course materials.
-            </p>
-            <div class="card-spacer"></div>
-            <div class="tags">
-              <span>JS</span><span>HTML</span><span>JSON</span>
-            </div>
-            <a
-              href="https://github.com/JuaniV2002/EcosistemaFCE_PWA"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="github-btn"
-              aria-label="View Ecosistema FCE PWA on GitHub"
-            >
-              <img
-                src="assets/icons/github.svg"
-                alt="GitHub"
-                class="icon-github"
-              />
-              <span>View on GitHub</span>
-            </a>
-          </div>
-          <div class="project-card">
-            <h3>Distributed Lamport Chat</h3>
-            <p>
-              A distributed messaging system implementing Lamport clocks and
-              total order broadcast via the ISIS algorithm. Demonstrates
-              understanding of consensus protocols, synchronization, and
-              concurrent systems design.
-            </p>
-            <div class="card-spacer"></div>
-            <div class="tags">
-              <span>Python</span><span translate="no">Shell</span>
-            </div>
-            <a
-              href="https://github.com/Uriel-Gz/distributed_lamport_chat"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="github-btn"
-              aria-label="View Distributed Lamport Chat on GitHub"
-            >
-              <img
-                src="assets/icons/github.svg"
-                alt="GitHub"
-                class="icon-github"
-              />
-              <span>View on GitHub</span>
-            </a>
-          </div>
-          <div class="project-card">
-            <h3>Moodle Welcome</h3>
-            <p>
-              A custom Moodle plugin that sends automated welcome notifications
-              via email, web, and mobile push to newly enrolled users.
-              Integrated with Moodle's messaging API and deployed in a
-              production LMS environment.
-            </p>
-            <div class="card-spacer"></div>
-            <div class="tags"><span>PHP</span><span>LMS plugin</span></div>
-            <a
-              href="https://github.com/JuaniV2002/moodle_welcome_message_plugin"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="github-btn"
-              aria-label="View Moodle Welcome on GitHub"
-            >
-              <img
-                src="assets/icons/github.svg"
-                alt="GitHub"
-                class="icon-github"
-              />
-              <span>View on GitHub</span>
-            </a>
-          </div>
-        </div>
-        <div class="explore-all">
-          <a
-            href="https://github.com/JuaniV2002?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="cta"
-            aria-label="Explore all my repositories on GitHub"
-          >
-            Explore all my repositories
-          </a>
-        </div>
-      </section>
-      <section
-        id="skills"
-        class="skills-section"
-        aria-labelledby="skills-heading"
-      >
-        <h2 id="skills-heading">Skills & <span translate="no">Stack</span></h2>
-        <div class="skills-grid">
-          <div class="skill-card" data-skill="reactnative">
-            <img src="assets/icons/reactnative.svg" alt="React Native icon" />
-            <span translate="no">React Native</span>
-          </div>
-          <div class="skill-card" data-skill="python">
-            <img src="assets/icons/python.svg" alt="Python icon" />
-            <span>Python</span>
-          </div>
-          <div class="skill-card" data-skill="flutter">
-            <img src="assets/icons/flutter.svg" alt="Flutter icon" />
-            <span translate="no">Flutter</span>
-          </div>
-          <div class="skill-card" data-skill="actions">
-            <img
-              src="assets/icons/githubactions.svg"
-              alt="GitHub Actions icon"
-            />
-            <span translate="no">GitHub Actions</span>
-          </div>
-          <div class="skill-card" data-skill="html">
-            <img src="assets/icons/html5.svg" alt="HTML icon" />
-            <span translate="no">Web Dev</span>
-          </div>
-          <div class="skill-card" data-skill="docker">
-            <img src="assets/icons/docker.svg" alt="Docker icon" />
-            <span translate="no">Docker</span>
-          </div>
-          <div class="skill-card" data-skill="supabase">
-            <img src="assets/icons/supabase.svg" alt="Supabase icon" />
-            <span translate="no">Supabase</span>
-          </div>
-          <div class="skill-card" data-skill="shell">
-            <img src="assets/icons/gnubash.svg" alt="Bash icon" />
-            <span translate="no">Shell</span>
-          </div>
-        </div>
-      </section>
-      <section
-        id="contact"
-        class="contact-section"
-        aria-labelledby="contact-heading"
-      >
-        <div class="contact-card">
-          <div class="contact-inner">
-            <div class="contact-text">
-              <span class="contact-label">Let's work together</span>
-              <h2 id="contact-heading">
-                Got an idea?<br /><span class="gradient-text"
-                  >Let's make it real.</span
-                >
-              </h2>
-              <p>
-                Have an interesting project or want to chat about AI, mobile
-                apps, or tech in general? I'm always open to new opportunities
-                and collaborations.
-              </p>
-            </div>
-            <div class="contact-action">
-              <a
-                href="mailto:juani2002villa@icloud.com"
-                class="contact-btn-large"
-                aria-label="Send email to Juani"
-              >
-                <img
-                  src="assets/icons/mail.svg"
-                  alt="Email"
-                  class="contact-btn-icon"
-                />
-                <span class="contact-btn-text">
-                  <span class="contact-btn-label">Send me an email</span>
-                  <span class="contact-btn-email"
-                    >juani2002villa@icloud.com</span
-                  >
-                </span>
+      </div>
+
+      <!-- Detail pane: one section at a time (see desktop.css, "selection") -->
+      <main class="detail">
+
+        <section class="pane" id="about" aria-labelledby="about-title">
+          <div class="nav-bar"><h2 class="nav-title" id="about-title">About</h2></div>
+          <div class="pane-scroll">
+            <div class="group">
+              <div class="row row-tall">
+                <p class="row-bio">
+                  System analyst and CS student. I build with AI, machine learning, and full-stack web. Fast, reliable apps that actually work.
+                </p>
+              </div>
+              <a class="row row-link" href="https://recrivals.com">
+                <span class="row-label">Status</span>
+                <span class="row-value row-value-green">RecRivals</span>
+                <span class="chevron"></span>
               </a>
-              <div class="contact-socials">
-                <span>Or find me on</span>
-                <a
-                  href="https://github.com/JuaniV2002"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  class="icon-btn"
-                >
-                  <img
-                    src="assets/icons/github.svg"
-                    alt="GitHub"
-                    class="icon-lg"
-                  />
-                </a>
-                <a
-                  href="https://linkedin.com/in/juanivillanueva"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  class="icon-btn"
-                >
-                  <img
-                    src="assets/icons/linkedin.svg"
-                    alt="LinkedIn"
-                    class="icon-lg"
-                  />
-                </a>
+              <div class="row">
+                <span class="row-label">Based in</span>
+                <span class="row-value">Argentina</span>
+              </div>
+              <div class="row">
+                <span class="row-label">University</span>
+                <span class="row-value">UNRC</span>
+              </div>
+            </div>
+
+            <h3 class="group-label">Version</h3>
+            <div class="group">
+              <div class="row">
+                <span class="row-label">Site</span>
+                <span class="row-value">6.1.6</span>
+              </div>
+              <!-- Build is stamped into index.html by bake-build.sh; desktop.js reads it from there. -->
+              <div class="row" id="build-row" hidden>
+                <span class="row-label">Build</span>
+                <span class="row-value" id="build-hash"></span>
+              </div>
+              <div class="row">
+                <span class="row-label">Best on</span>
+                <span class="row-value">A5 devices</span>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <p>2026 Juani Villanueva. Built with ♥️ and deployed on GitHub Pages.</p>
-    </footer>
+        </section>
+
+        <section class="pane" id="projects" aria-labelledby="projects-title">
+          <div class="nav-bar"><h2 class="nav-title" id="projects-title">Projects</h2></div>
+          <div class="pane-scroll">
+            <h3 class="group-label">Featured Projects</h3>
+            <div class="group">
+              <a class="row row-link" href="https://github.com/JuaniV2002/onseguros">
+                <span class="row-icon row-icon-html"><span class="row-icon-glyph"></span></span>
+                <span class="row-stacked">
+                  <span class="row-name"><span class="row-badge">NEW</span> OnSeguros</span>
+                  <span class="row-detail">JS &middot; Supabase &middot; GitHub Actions</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <a class="row row-link" href="https://github.com/JuaniV2002/claims-extractor">
+                <span class="row-icon row-icon-python"><span class="row-icon-glyph"></span></span>
+                <span class="row-stacked">
+                  <span class="row-name"><span class="row-badge">NEW</span> Claims Extractor</span>
+                  <span class="row-detail">Python &middot; Llama 3.2 &middot; Ollama</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <a class="row row-link" href="https://github.com/JuaniV2002/compiler">
+                <span class="row-icon row-icon-c"><span class="row-icon-glyph row-icon-text">C</span></span>
+                <span class="row-stacked">
+                  <span class="row-name">C-TDS Compiler</span>
+                  <span class="row-detail">C &middot; Flex &middot; Bison &middot; x86-64</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <a class="row row-link" href="https://github.com/JuaniV2002/EcosistemaFCE_PWA">
+                <span class="row-icon row-icon-html"><span class="row-icon-glyph"></span></span>
+                <span class="row-stacked">
+                  <span class="row-name">Ecosistema FCE PWA</span>
+                  <span class="row-detail">JS &middot; HTML &middot; JSON</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <a class="row row-link" href="https://github.com/Uriel-Gz/distributed_lamport_chat">
+                <span class="row-icon row-icon-shell"><span class="row-icon-glyph"></span></span>
+                <span class="row-stacked">
+                  <span class="row-name">Distributed Lamport Chat</span>
+                  <span class="row-detail">Python &middot; Shell</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <a class="row row-link" href="https://github.com/JuaniV2002/moodle_welcome_message_plugin">
+                <span class="row-icon row-icon-php"><span class="row-icon-glyph"></span></span>
+                <span class="row-stacked">
+                  <span class="row-name">Moodle Welcome</span>
+                  <span class="row-detail">PHP &middot; LMS plugin</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+            </div>
+            <p class="group-footnote">
+              See all repositories on <a href="https://github.com/JuaniV2002?tab=repositories">GitHub</a>
+            </p>
+          </div>
+        </section>
+
+        <section class="pane" id="skills" aria-labelledby="skills-title">
+          <div class="nav-bar"><h2 class="nav-title" id="skills-title">Skills</h2></div>
+          <div class="pane-scroll">
+            <h3 class="group-label">Skills &amp; Stack</h3>
+            <div class="group">
+              <div class="row">
+                <span class="row-icon row-icon-react"><span class="row-icon-glyph"></span></span>
+                <span class="row-label">React Native</span>
+                <span class="row-value">Daily</span>
+              </div>
+              <div class="row">
+                <span class="row-icon row-icon-python"><span class="row-icon-glyph"></span></span>
+                <span class="row-label">Python</span>
+                <span class="row-value">Academic</span>
+              </div>
+              <div class="row">
+                <span class="row-icon row-icon-flutter"><span class="row-icon-glyph"></span></span>
+                <span class="row-label">Flutter</span>
+                <span class="row-value">Mobile</span>
+              </div>
+              <div class="row">
+                <span class="row-icon row-icon-actions"><span class="row-icon-glyph"></span></span>
+                <span class="row-label">GitHub Actions</span>
+                <span class="row-value">CI/CD</span>
+              </div>
+              <div class="row">
+                <span class="row-icon row-icon-html"><span class="row-icon-glyph"></span></span>
+                <span class="row-label">Web Dev</span>
+                <span class="row-value">Frontend</span>
+              </div>
+              <div class="row">
+                <span class="row-icon row-icon-docker"><span class="row-icon-glyph"></span></span>
+                <span class="row-label">Docker</span>
+                <span class="row-value">DevOps</span>
+              </div>
+              <div class="row">
+                <span class="row-icon row-icon-supabase"><span class="row-icon-glyph"></span></span>
+                <span class="row-label">Supabase</span>
+                <span class="row-value">Backend</span>
+              </div>
+              <div class="row">
+                <span class="row-icon row-icon-shell"><span class="row-icon-glyph"></span></span>
+                <span class="row-label">Shell</span>
+                <span class="row-value">Scripting</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pane" id="contact" aria-labelledby="contact-title">
+          <div class="nav-bar"><h2 class="nav-title" id="contact-title">Contact</h2></div>
+          <div class="pane-scroll">
+            <div class="group">
+              <a class="row row-link" href="mailto:juani2002villa@icloud.com">
+                <span class="row-icon row-icon-mail"><span class="row-icon-glyph"></span></span>
+                <span class="row-stacked">
+                  <span class="row-name">Email</span>
+                  <span class="row-detail row-value-mono">juani2002villa@icloud.com</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <a class="row row-link" href="https://github.com/JuaniV2002">
+                <span class="row-icon row-icon-github"><span class="row-icon-glyph"></span></span>
+                <span class="row-stacked">
+                  <span class="row-name">GitHub</span>
+                  <span class="row-detail">@JuaniV2002</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+              <a class="row row-link" href="https://linkedin.com/in/juanivillanueva">
+                <span class="row-icon row-icon-linkedin"><span class="row-icon-glyph"></span></span>
+                <span class="row-stacked">
+                  <span class="row-name">LinkedIn</span>
+                  <span class="row-detail">/in/juanivillanueva</span>
+                </span>
+                <span class="chevron"></span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
   </body>
 </html>
