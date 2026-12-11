@@ -409,6 +409,11 @@ a.row { color: #000; }
   -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
+.row-badge-updated {
+  background: -webkit-gradient(linear, left top, left bottom,
+    from(#5fc93c), to(#2f9a17));
+  background: -webkit-linear-gradient(top, #5fc93c, #2f9a17);
+}
 
 /* CSS chevron (rotated border) */
 .chevron {
