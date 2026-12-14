@@ -44,7 +44,15 @@
       ? pane.querySelector('.nav-title').textContent + ' | Juani Villanueva'
       : baseTitle;
   }
-  window.addEventListener('hashchange', sync);
+  // Panes swap without a page load, so move focus to the one the link opened;
+  // otherwise focus drops to <body> and screen readers announce nothing.
+  var panes = document.querySelectorAll('.pane');
+  for (var j = 0; j < panes.length; j++) panes[j].tabIndex = -1;
+  window.addEventListener('hashchange', function () {
+    sync();
+    var pane = document.getElementById(hashId());
+    if (pane && pane.classList.contains('pane')) pane.focus();
+  });
   if (split.addEventListener) split.addEventListener('change', sync);
   else split.addListener(sync);
   sync();

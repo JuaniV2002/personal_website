@@ -97,7 +97,7 @@ a:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 2px;
 }
-.detail:focus { outline: none; }   /* the skip link's landing place, not a control */
+.detail:focus, .pane:focus { outline: none; }   /* the skip link's landing place, not a control */
 
 /* ============== status bar ============== */
 
